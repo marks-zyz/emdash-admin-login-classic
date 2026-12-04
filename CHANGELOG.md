@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.6.4
+
+- Accepts EmDash 1.7.0: the peer ranges of `emdash` and `@emdash-cms/auth` are now `>=1.1.0 <1.8.0`. No code change in `src` beyond `VERSION`. Every symbol this package imports from `@emdash-cms/auth` (`createKyselyAdapter`, `completeInvite`, `validateInvite`, `generateTokenWithHash`) and from `emdash` and `emdash/api/route-utils` (`definePlugin`, `apiError`, `apiSuccess`, `getAuthProviderStorage`, `OptionsRepository`) is still exported with the same signature in the published 1.7.0 packages (compared against 1.6.0; the only export additions are `emdash/internal/editorial` and three setup helpers in `route-utils`). The core changes around sign-in in 1.7.0 (the magic-link and sign-up request routes answering before the email is sent, the development-only endpoints and console email provider applying only under `astro dev`, the first-admin setup fix for OAuth sign-in) do not touch the routes or the `me` contract this package uses.
+- Unit tests (32) and the type check pass against `emdash` and `@emdash-cms/auth` 1.7.0 and `@cloudflare/kumo` 2.19.0 (the version admin 1.7.0 depends on, unchanged from 1.6.0). The end-to-end flows ran on a fresh 1.7.0 site in Chromium and WebKit and every flow passes (10 of 10 in each), forgot-password included (it answers 200 and the confirmation text; actual delivery needs an email provider).
+
 ## 0.6.3
 
 - Accepts EmDash 1.6.0: the peer ranges of `emdash` and `@emdash-cms/auth` are now `>=1.1.0 <1.7.0`. No code change in `src` beyond `VERSION`. Every symbol this package imports from `@emdash-cms/auth` (`createKyselyAdapter`, `completeInvite`, `validateInvite`, `generateTokenWithHash`) and from `emdash/api/route-utils` is still exported, and the core changes around sign-in in 1.6.0 (recording the sign-in time after an email link or OAuth sign-in, the role fix for external-auth users) do not touch the routes or the `me` contract this package uses.
