@@ -115,7 +115,9 @@ const loginForm = async (page, email, password, tag) => {
 const dismissCoreWelcome = async (page) => {
   const start = page.getByRole("button", { name: CORE.start });
   try {
-    await start.waitFor({ timeout: 5000 });
+    // 15 s, not 5: on a dev server still compiling, EmDash 1.8.0 can open its welcome dialog
+    // several seconds after the page (seen in Chromium on F8), and it then covers the buttons.
+    await start.waitFor({ timeout: 15000 });
     await start.click();
     await page.getByRole("dialog").waitFor({ state: "hidden", timeout: 10000 });
   } catch {}
