@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.6.5
+
+- Accepts EmDash 1.8.0: the peer ranges of `emdash` and `@emdash-cms/auth` are now `>=1.1.0 <1.9.0`. No code change in `src` beyond `VERSION`. Every symbol this package imports from `@emdash-cms/auth` (`createKyselyAdapter` from `adapters/kysely`, `completeInvite`, `validateInvite`, `generateTokenWithHash`) and from `emdash` and `emdash/api/route-utils` still type-checks against the published 1.8.0 packages. The 1.8.0 changes near sign-in do not touch this package: the session cookie becomes `__Host-astro-session` in production builds, but the routes use Astro's `session` API (`regenerate`, `set`, `get`) and never read the cookie by name; the declared hook contract (#5364) does not apply because the plugin registers no hooks; magic-link and OAuth sign-ins now mark the address verified, which this package does not read; and development endpoints now exist only under `astro dev`, which is where the end-to-end test already runs.
+- Unit tests (32) and the type check pass against `emdash` and `@emdash-cms/auth` 1.8.0 and `@cloudflare/kumo` 2.19.0 (the version admin 1.8.0 depends on, unchanged from 1.7.0). The end-to-end flows ran on a fresh 1.8.0 site (blog-cloudflare template, packed tarball, with emdash-admin-theme-classic 0.3.9 on) in Chromium and WebKit, and every flow passes (10 of 10 in each). End-to-end runner: the wait for EmDash's welcome dialog is 15 s instead of 5, because on a dev server still compiling 1.8.0 opened it after the 5 s window and it covered the "Not now" button in F8 (Chromium).
+
 ## 0.6.4
 
 - Accepts EmDash 1.7.0: the peer ranges of `emdash` and `@emdash-cms/auth` are now `>=1.1.0 <1.8.0`. No code change in `src` beyond `VERSION`. Every symbol this package imports from `@emdash-cms/auth` (`createKyselyAdapter`, `completeInvite`, `validateInvite`, `generateTokenWithHash`) and from `emdash` and `emdash/api/route-utils` (`definePlugin`, `apiError`, `apiSuccess`, `getAuthProviderStorage`, `OptionsRepository`) is still exported with the same signature in the published 1.7.0 packages (compared against 1.6.0; the only export additions are `emdash/internal/editorial` and three setup helpers in `route-utils`). The core changes around sign-in in 1.7.0 (the magic-link and sign-up request routes answering before the email is sent, the development-only endpoints and console email provider applying only under `astro dev`, the first-admin setup fix for OAuth sign-in) do not touch the routes or the `me` contract this package uses.
@@ -86,7 +91,7 @@ First public release. The package was built privately as `emdash-auth-password` 
 - "My password" shows the account email in a read-only `autocomplete="username"` field, so password managers save the new password under the right account.
 - Arriving from the reset email, the page says the link signed the person in and what to do next.
 - Email notice when a password is set or changed. Reset links use only the site's configured URL, never the request host.
-- Proven end to end in Chromium and WebKit.
+- Proven end to end in Chromium and WebKit, and every flow passes (10 of 10 in each). End-to-end runner: the wait for EmDash's welcome dialog is 15 s instead of 5, because on a dev server still compiling 1.8.0 opened it after the 5 s window and it covered the "Not now" button in F8 (Chromium).
 
 ## 0.1.0
 
